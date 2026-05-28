@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gvan | Precision Ecology Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(138, 154, 91, 0.1);
+        }
+        .organic-shadow {
+            box-shadow: 0px 4px 20px rgba(45, 59, 45, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #8A9A5B;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#c6c8b8",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#ffdbd0",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#5d4037",
+                      "on-secondary-fixed": "#111f12",
+                      "surface": "#f9f9f9",
+                      "secondary": "#536252",
+                      "inverse-primary": "#bdce89",
+                      "surface-bright": "#f9f9f9",
+                      "surface-variant": "#e2e2e2",
+                      "secondary-fixed": "#d7e7d3",
+                      "on-primary-fixed": "#161f00",
+                      "primary-fixed": "#d9eaa3",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "surface-container": "#eeeeee",
+                      "background": "#f9f9f9",
+                      "inverse-on-surface": "#f0f1f1",
+                      "surface-tint": "#56642b",
+                      "surface-dim": "#dadada",
+                      "primary": "#56642b",
+                      "tertiary-fixed-dim": "#e7bdb1",
+                      "on-primary-container": "#253000",
+                      "on-secondary": "#ffffff",
+                      "surface-container-highest": "#e2e2e2",
+                      "primary-fixed-dim": "#bdce89",
+                      "on-secondary-fixed-variant": "#3c4a3c",
+                      "surface-container-high": "#e8e8e8",
+                      "tertiary": "#77574d",
+                      "on-surface-variant": "#46483c",
+                      "inverse-surface": "#2f3131",
+                      "on-tertiary-container": "#3f261e",
+                      "surface-container-low": "#f3f3f4",
+                      "on-primary-fixed-variant": "#3e4c16",
+                      "on-background": "#1a1c1c",
+                      "on-tertiary-fixed": "#2c160e",
+                      "secondary-fixed-dim": "#bbcbb8",
+                      "on-secondary-container": "#586757",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#d4e4d0",
+                      "primary-container": "#8a9a5b",
+                      "on-surface": "#1a1c1c",
+                      "on-tertiary": "#ffffff",
+                      "outline": "#76786b",
+                      "tertiary-container": "#b08b80",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "md": "24px",
+                      "lg": "48px",
+                      "margin-mobile": "16px",
+                      "xs": "4px",
+                      "base": "8px",
+                      "sm": "12px",
+                      "xl": "80px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Header / TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 max-w-full mx-auto bg-surface dark:bg-background shadow-sm">
+<div class="flex items-center gap-2 text-headline-lg font-headline-lg text-primary dark:text-primary-fixed">
+<img alt="Gvan Logo" class="w-10 h-10 object-contain" src="data:image/png;base64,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"/>
+<span class="tracking-tighter">Gvan</span>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 opacity-80 transition-opacity duration-200" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">My Forests</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Learning</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Community</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">GPS Config</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">account_circle</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-xl px-margin-desktop min-h-screen relative overflow-hidden">
+<!-- Background Ambient Effect -->
+<div class="absolute inset-0 -z-10 opacity-10 blur-3xl" data-alt="A lush, out-of-focus temperate forest interior where golden sunlight filters through layers of deep emerald leaves. The background is extremely soft and blurred to create a serene, ambient environmental atmosphere. The lighting is warm and natural, evoking a sense of growth and organic precision within a clean digital interface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAwNFI-AY6GPx8MzfQsuLu0QKoqUbzg3tPEVvioiNdsK_ELpSHYAhLkjwv0s2otVtWK-IOTdrsOZjSuhQv5zXScj91kSiWPpWLf6BgHcAZYvIt5afsp1Vs-J4roWBYYsg9UZnkUb34VeUJjqXzUffjW7Ud0oAkmNaQMOqorNXhj1m9fwy4T9mrpC2Ek_dOXmvxys-j1wrbRtj05aY6Em_UzNdEU2pY3JsAXzJ2OV1-4NICXF12hrRb00clRnVRKOsAhn1yR30m7HA'); background-size: cover;"></div>
+<!-- Section 1: Automated Setup -->
+<section class="mb-xl">
+<div class="flex justify-between items-end mb-md">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-on-background mb-base">Automated Setup</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Precision environmental analysis via satellite telemetry and local sensory nodes.</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-md font-label-md text-label-md flex items-center gap-base organic-shadow hover:opacity-90 transition-all">
+<span class="material-symbols-outlined">my_location</span>
+                    Detect Current Location
+                </button>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Map Card -->
+<div class="col-span-12 lg:col-span-8 rounded-xl overflow-hidden organic-shadow border border-outline-variant/10 relative h-[400px]">
+<div class="absolute inset-0 bg-surface-container-low" data-alt="A detailed, minimalist interactive map visualization showing a top-down view of a dense forest region with subtle topographical contours. A single, elegant green pin marker is dropped at the center, surrounded by a soft pulsing radius indicating the target planting site. The aesthetic is clean, professional, and technical, using a palette of soft grays and forest greens." data-location="Amazon Rainforest" style="">
+<!-- Simulated Map Elements -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative">
+<span class="material-symbols-outlined text-primary text-5xl animate-bounce" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-8 h-2 bg-on-background/10 rounded-full blur-sm"></div>
+</div>
+</div>
+</div>
+<div class="absolute top-md left-md bg-white/90 backdrop-blur px-md py-sm rounded-md organic-shadow border border-outline-variant/20">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            Live Satellite Connection
+                        </span>
+</div>
+</div>
+<!-- Param Cards -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-md">
+<div class="glass-card organic-shadow rounded-xl p-md flex items-center justify-between group cursor-pointer hover:translate-x-1 transition-transform">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Soil Type</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Clay-Loam</h3>
+</div>
+<span class="material-symbols-outlined text-primary-container group-hover:text-primary transition-colors">edit</span>
+</div>
+<div class="glass-card organic-shadow rounded-xl p-md flex items-center justify-between group cursor-pointer hover:translate-x-1 transition-transform">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Annual Rainfall</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">900mm</h3>
+</div>
+<span class="material-symbols-outlined text-primary-container group-hover:text-primary transition-colors">edit</span>
+</div>
+<div class="glass-card organic-shadow rounded-xl p-md flex items-center justify-between group cursor-pointer hover:translate-x-1 transition-transform">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Climate Zone</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tropical Wet &amp; Dry</h3>
+</div>
+<span class="material-symbols-outlined text-primary-container group-hover:text-primary transition-colors">edit</span>
+</div>
+<div class="mt-auto bg-primary text-on-primary p-md rounded-xl organic-shadow">
+<p class="font-body-sm text-body-sm mb-base opacity-90">Ecology Health Index</p>
+<div class="flex items-center gap-md">
+<span class="font-headline-lg text-headline-lg">84%</span>
+<div class="flex-grow h-2 bg-on-primary/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[84%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: The Planting Blueprint -->
+<section>
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-lg text-headline-lg text-on-background">The Planting Blueprint</h2>
+<div class="flex items-center gap-base">
+<span class="font-label-md text-label-md text-on-surface-variant">Optimization in progress...</span>
+<div class="w-48 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary transition-all duration-1000 ease-out" id="progressFill" style="width: 65%;"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Layer Breakdown (Bento Style) -->
+<div class="col-span-12 lg:col-span-4 glass-card rounded-xl p-lg organic-shadow flex flex-col items-center justify-center">
+<p class="font-label-md text-label-md text-on-surface-variant mb-md self-start uppercase tracking-widest">Layer Breakdown</p>
+<div class="relative w-48 h-48">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Pie Segments -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#56642b" stroke-dasharray="251.2" stroke-dashoffset="150" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#8a9a5b" stroke-dasharray="251.2" stroke-dashoffset="200" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#d4e4d0" stroke-dasharray="251.2" stroke-dashoffset="230" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#bbcbb8" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md text-on-surface">4</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Layers</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-sm w-full mt-lg">
+<div class="flex items-center gap-xs"><span class="w-3 h-3 rounded-sm bg-primary"></span> <span class="font-body-sm text-body-sm">Canopy</span></div>
+<div class="flex items-center gap-xs"><span class="w-3 h-3 rounded-sm bg-primary-container"></span> <span class="font-body-sm text-body-sm">Tree</span></div>
+<div class="flex items-center gap-xs"><span class="w-3 h-3 rounded-sm bg-secondary-container"></span> <span class="font-body-sm text-body-sm">Sub-canopy</span></div>
+<div class="flex items-center gap-xs"><span class="w-3 h-3 rounded-sm bg-secondary-fixed-dim"></span> <span class="font-body-sm text-body-sm">Shrub</span></div>
+</div>
+</div>
+<!-- Planting Sequence -->
+<div class="col-span-12 lg:col-span-3 glass-card rounded-xl p-lg organic-shadow">
+<p class="font-label-md text-label-md text-on-surface-variant mb-md uppercase tracking-widest">Planting Sequence</p>
+<div class="flex flex-col gap-lg relative">
+<div class="absolute left-4 top-2 bottom-2 w-0.5 bg-outline-variant/30 z-0"></div>
+<div class="flex gap-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md organic-shadow">1</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Establish Canopy</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Primary structure formation</p>
+</div>
+</div>
+<div class="flex gap-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md text-label-md organic-shadow">2</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Fill Sub-layers</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Density &amp; biodiversity</p>
+</div>
+</div>
+<div class="flex gap-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-md text-label-md organic-shadow">3</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Shrub Integration</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ground level protection</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Species Grid -->
+<div class="col-span-12 lg:col-span-5 glass-card rounded-xl p-lg organic-shadow">
+<div class="flex justify-between items-center mb-md">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Species Configuration</p>
+<span class="bg-secondary-container text-on-secondary-container px-base py-xs rounded-full font-label-sm text-label-sm">Miyawaki Method</span>
+</div>
+<div class="grid grid-cols-2 gap-md h-full pb-base">
+<div class="p-md rounded-lg border border-outline-variant/10 bg-white/50 flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">park</span>
+</div>
+<div>
+<h5 class="font-label-md text-label-md">Neem</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Canopy • 2m dist.</p>
+</div>
+</div>
+<div class="p-md rounded-lg border border-outline-variant/10 bg-white/50 flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">nature</span>
+</div>
+<div>
+<h5 class="font-label-md text-label-md">Wild Guava</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tree • 1.5m dist.</p>
+</div>
+</div>
+<div class="p-md rounded-lg border border-outline-variant/10 bg-white/50 flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">forest</span>
+</div>
+<div>
+<h5 class="font-label-md text-label-md">Ficus</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sub • 1m dist.</p>
+</div>
+</div>
+<div class="p-md rounded-lg border border-outline-variant/10 bg-white/50 flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed-dim/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">grass</span>
+</div>
+<div>
+<h5 class="font-label-md text-label-md">Bamboo</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Shrub • 0.6m dist.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-base bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant/10 dark:border-outline/20">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm text-primary">Gvan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Gvan Precision Ecology. All rights reserved.</span>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 underline-offset-4 transition-all duration-300" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 underline-offset-4 transition-all duration-300" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 underline-offset-4 transition-all duration-300" href="#">Contact</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction for progress bar
+        window.addEventListener('load', () => {
+            const bar = document.getElementById('progressFill');
+            setTimeout(() => {
+                bar.style.width = '100%';
+            }, 500);
+        });
+
+        // Simple button hover effect script
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>
