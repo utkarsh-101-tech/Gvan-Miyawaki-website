@@ -10,7 +10,7 @@
    ============================================================ */
 const CONFIG = {
   // OpenWeatherMap (https://openweathermap.org/api) — free tier works
-  OPENWEATHER_KEY: 'c97357f4b982d16cace546a347bdea72',
+  OPENWEATHER_KEY: 'Add API Key',
   // OpenTopoData (free, no key needed) for soil/elevation
   TOPO_API: 'https://api.opentopodata.org/v1/aster30m',
   // Reverse geocoding via Nominatim (free, no key needed)
@@ -161,7 +161,7 @@ async function reverseGeocode(lat, lon) {
 }
 
 async function fetchWeatherData(lat, lon) {
-  if (CONFIG.OPENWEATHER_KEY === 'c97357f4b982d16cace546a347bdea72') {
+  if (CONFIG.OPENWEATHER_KEY === 'Add API Key') {
     // Demo mode — return simulated data if no key set
     return simulateWeatherData(lat, lon);
   }
